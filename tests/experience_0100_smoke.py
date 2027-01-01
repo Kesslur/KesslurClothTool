@@ -1,0 +1,52 @@
+import pathlib,sys,tempfile,threading,shutil,json,time,io
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
+import server,native_assets as n
+from PIL import Image,ImageDraw
+from native_smoke import wait,ART
+from playwright.sync_api import sync_playwright
+with tempfile.TemporaryDirectory()as d:
+ root=pathlib.Path(d);server.DATA=root;server.ASSETS=root/'assets';server.PROJECTS=root/'projects';server.ASSETS.mkdir();server.PROJECTS.mkdir();folder=root/'pack';folder.mkdir()
+ model=next((n.DEFAULTS/'male').glob('jbib_000_*.ydd'));shutil.copy2(model,folder/('mp_m_freemode_01^'+model.name))
+ for pattern in ['jbib_diff_000_a_*.ytd','jbib_diff_000_b_*.ytd']:
+  f=next((n.DEFAULTS/'male').glob(pattern));shutil.copy2(f,folder/('mp_m_freemode_01^'+f.name))
+ (folder/'fail.obj').write_text('v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n');(folder/'ignored.exe').write_bytes(b'not supported')
+ logo=root/'logo.png';image=Image.new('RGBA',(64,64),(0,0,0,0));ImageDraw.Draw(image).ellipse((4,4,60,60),fill=(255,30,40,255));image.save(logo)
+ http=server.LocalServer(('127.0.0.1',0),server.Handler);threading.Thread(target=http.serve_forever,daemon=True).start();url='http://127.0.0.1:'+str(http.server_port)
+ try:
+  with sync_playwright()as p:
+   b=p.chromium.launch(headless=True,args=['--enable-unsafe-swiftshader','--use-angle=swiftshader']);context=b.new_context(viewport={'width':1900,'height':1100},accept_downloads=True);page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.goto(url);wait(page,"window.clothroom&&document.documentElement.dataset.workspaceRestored==='true'",180)
+   def upload_fail(route):
+    body=json.loads(route.request.post_data)
+    if body['name']=='fail.obj':route.fulfill(status=400,content_type='application/json',body=json.dumps({'error':'Simulated unreadable file'}))
+    else:route.continue_()
+   page.route('**/api/upload-start',upload_fail);page.locator('#add-button').click()
+   with page.expect_file_chooser()as chooser:page.locator('#import-model-folder').click()
+   chooser.value.set_files(str(folder));wait(page,"document.getElementById('import-review').open&&document.getElementById('loading-overlay').hidden",180);page.locator('#import-review-done').click();page.locator('.library-actions').evaluate('(e)=>e.open=true');page.locator('#import-report-open').click();assert '1 failed' in page.locator('#import-report-summary').inner_text();assert 'ignored.exe'in page.locator('#import-report-rows').inner_text();assert 'Simulated unreadable file'in page.locator('#import-report-rows').inner_text();page.unroute('**/api/upload-start')
+   page.locator('#import-report-retry').click();wait(page,"document.getElementById('import-review').open",180);page.locator('#import-add-all').click();wait(page,"!document.getElementById('import-review').open",180);assert page.evaluate('clothroom.project.items.length')==2;print('PASS partial import, explicit failure/ignored reasons and successful failed-file retry',flush=True)
+   model_id=page.evaluate("clothroom.project.items.find(i=>i.nativeSource).id");page.locator('[data-item="'+model_id+'"]').click();wait(page,"document.getElementById('loading-overlay').hidden",180);print('Selected native item',flush=True)
+   # Camera shortcuts and independent workspace preferences persist through reload.
+   page.locator('#camera-tools>summary').click();page.locator('[data-camera-view=feet]').click();assert page.evaluate('clothroom.room.controls.target.y')<.3
+   page.locator('#camera-tools>summary').click();page.locator('#camera-auto-focus').check();page.locator('[data-camera-view=front]').click();page.locator('[data-tab=character]').click();page.locator('#preview-lighting [data-lighting=neutral]').click();print('Set camera and lighting',flush=True)
+   page.locator('.workspace-splitter').first.focus();page.keyboard.press('ArrowRight');wait(page,"Promise.race([fetch('/api/workspace-preferences').then(r=>r.json()).then(p=>p.lighting==='neutral'&&p.autoFocus===true),new Promise(resolve=>setTimeout(()=>resolve(false),2000))])",60)
+   print('Preferences saved',flush=True);await_section='settings-animations';page.locator('#'+await_section).evaluate('(e)=>e.open=true');page.wait_for_timeout(700);await_save=page.evaluate('Promise.race([clothroom.save(),new Promise((_,reject)=>setTimeout(()=>reject(Error("Save timeout")),20000))])');print('Project saved; reloading',flush=True);page.reload();print('Reloaded HTML',flush=True);wait(page,"window.clothroom&&document.documentElement.dataset.workspaceRestored==='true'",180);assert page.locator('#camera-auto-focus').is_checked();assert page.evaluate('clothroom.room.lightingMode')=='neutral';assert page.locator('#settings-animations').evaluate('(e)=>e.open')
+   print('Restored preferences',flush=True)
+   # Searchable, thumbnail-backed wardrobe choices remain confined to Character settings.
+   page.locator('[data-tab=character]').click();page.locator('#wardrobe-open-hair').click();page.locator('#wardrobe-search').fill('Base game');wait(page,"document.querySelector('#wardrobe-results img')",180);assert page.locator('#wardrobe-results .wardrobe-option').count()<=24;page.screenshot(path=str(ART/'experience-0100-wardrobe.png'));page.locator('[data-wardrobe-value="1"]').click();wait(page,"document.getElementById('loading-overlay').hidden",180);assert page.evaluate('clothroom.project.bodyParts.male.hair')==1;print('PASS camera presets, panel resizing, saved preferences and searchable wardrobe thumbnails',flush=True)
+   page.locator('[data-item="'+model_id+'"]').click();wait(page,"document.getElementById('loading-overlay').hidden",180);page.locator('#clothing-advanced').evaluate('(e)=>e.open=true');page.locator('#texture-studio').click();wait(page,"document.getElementById('texture-studio-dialog').open&&document.getElementById('loading-overlay').hidden",180)
+   before=page.locator('#layer-canvas').evaluate('(e)=>e.toDataURL()');page.locator('#layer-show-uv').check();assert page.locator('#layer-uv-overlay').is_visible();assert before==page.locator('#layer-canvas').evaluate('(e)=>e.toDataURL()')
+   with page.expect_download()as download:page.locator('#layer-uv').click()
+   assert before==page.locator('#layer-canvas').evaluate('(e)=>e.toDataURL()')
+   with page.expect_file_chooser()as chooser:page.locator('#layer-image').click()
+   chooser.value.set_files(str(logo));wait(page,"document.getElementById('layer-list').options.length===1&&document.getElementById('loading-overlay').hidden",60);page.locator('#layer-x').fill('.35');page.locator('#layer-x').press('Tab');page.locator('#layer-angle').fill('35');page.locator('#layer-angle').dispatch_event('change');page.locator('#layer-transparent').check();page.wait_for_timeout(200);assert page.locator('#layer-canvas').evaluate('(e)=>e.getContext("2d").getImageData(0,0,1,1).data[3]')==0
+   with page.expect_download()as download:page.locator('#layer-png').click()
+   out=root/'design.png';download.value.save_as(out)
+   with Image.open(out)as result:assert result.getpixel((0,0))[3]==0
+   page.screenshot(path=str(ART/'experience-0100-texture.png'));page.locator('#layer-save').click();wait(page,"!document.getElementById('texture-studio-dialog').open&&document.getElementById('loading-overlay').hidden",180);print('PASS UV overlay/export never touches artwork; logo transforms and transparent PNG export/apply',flush=True)
+   # Before/after and live geometry inspection.
+   print('After design active tab',page.evaluate("document.querySelector('[data-tab].selected')?.dataset.tab"),flush=True);page.locator('[data-tab=item]').click();assert page.locator('#settings-quick-fit').evaluate('(e)=>!e.parentElement.closest("details")');page.locator('#settings-quick-fit').evaluate('(e)=>e.open=true');print('Comparison ancestors',page.locator('#compare-models').evaluate('(e)=>{const a=[];for(;e;e=e.parentElement)a.push([e.id,e.tagName,e.hidden,e.open,getComputedStyle(e).display]);return a;}'),flush=True);page.locator('#compare-models').click();wait(page,"document.getElementById('model-comparison-status').textContent.startsWith('Drag either')",180);assert page.locator('#model-comparison canvas').count()==2;before=page.locator('#model-comparison canvas').evaluate_all('(nodes)=>nodes.map(e=>e.toDataURL())');canvas=page.locator('#compare-edited-view canvas');box=canvas.bounding_box();page.mouse.move(box['x']+box['width']/2,box['y']+box['height']/2);page.mouse.down();page.mouse.move(box['x']+box['width']/2+80,box['y']+box['height']/2,steps=8);page.mouse.up();page.wait_for_timeout(300);after=page.locator('#model-comparison canvas').evaluate_all('(nodes)=>nodes.map(e=>e.toDataURL())');assert all(a!=z for a,z in zip(before,after));page.screenshot(path=str(ART/'experience-0100-compare.png'));page.locator('#model-comparison .dialog-close').click()
+   result=page.evaluate('''async()=>{const T=await import('three'),{findProtrusions}=await import('/app/intersections.js'),g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([0,0,.005,.1,0,-.005,0,.2,.04],3));const body=new T.Mesh(g,new T.MeshBasicMaterial()),cloth=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial());const result=await findProtrusions([body],[cloth]);return {points:result.points.length,sampled:result.sampled};}''');assert result=={'points':1,'sampled':3},result
+   page.locator('#scan-clipping').click();wait(page,"document.getElementById('loading-overlay').hidden&&document.getElementById('clipping-status').textContent.includes('12 mm')",180);assert page.locator('#clipping-body').is_visible();print('PASS linked original/edited views and sampled skin-protrusion detection',flush=True)
+   # Readiness categories and direct assignment correction.
+   page.evaluate("()=>{const i=clothroom.project.items.find(i=>i.id==='"+model_id+"');i.gender=null;}");page.locator('#export-project').click();wait(page,"document.getElementById('export-review-status').textContent.includes('problems')",180);page.locator('[data-issue-group=assignments]').click();page.locator('#export-review-issues .review-issue').filter(has_text='choose Male or Female').locator('button').click();wait(page,"document.getElementById('settings-piece').open",60);assert page.locator('#item-gender').is_visible();assert page.locator('#item-component').count()==1
+   assert not errors,errors;print('PASS grouped readiness and direct corrective controls; no JavaScript errors',flush=True);b.close()
+ finally:http.shutdown();http.server_close()

@@ -1,0 +1,16 @@
+export const modelExtensions=['ydd','fbx','psk','pskx','blend','dae','stl','ply','glb','gltf','obj','bundle','usd','usda','usdc','usdz','abc','vrm','3mf'];
+export const textureExtensions=['png','jpg','jpeg','webp','dds','tga','tif','tiff','exr','ktx2'];
+export const unrealExtensions=['uasset','uexp','ubulk','uptnl','utoc','ucas'];
+export const archiveExtensions=['zip','7z','rar','oiv','rpf','pak'];
+const packExtensions=['yft','yld','ymt','meta','lua','fxap','cfg','dat','xml','json','txt','md','js','css','html','svg','ogg','wav'];
+const companions=['ytd','mtl','bin'];
+const libraryExtensions=[...modelExtensions,...textureExtensions,...unrealExtensions,...packExtensions,...companions];
+const extension=name=>name.split('.').at(-1).toLowerCase();
+export const isLibraryFile=name=>libraryExtensions.includes(extension(name));
+export const isUnrealFile=name=>unrealExtensions.includes(extension(name));
+export const isArchiveFile=name=>name.includes('.')&&archiveExtensions.includes(extension(name));
+export const isModelFile=name=>modelExtensions.includes(extension(name))||extension(name)==='yft';
+export const isBlenderModel=name=>['blend','usd','usda','usdc','usdz','abc'].includes(extension(name));
+export const acceptFiles=extensions=>extensions.map(ext=>'.'+ext).join(',');
+export const textureAccept=acceptFiles(textureExtensions);
+export const modelImportAccept=acceptFiles([...libraryExtensions,...archiveExtensions]);

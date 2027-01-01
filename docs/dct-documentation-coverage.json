@@ -1,0 +1,444 @@
+{
+  "retrievedAtUTC": "2026-11-17T18:38:14.976567+00:00",
+  "index": "https://docs.gta.clothing/llms.txt",
+  "pages": [
+    {
+      "title": "Welcome",
+      "url": "https://docs.gta.clothing/readme.md",
+      "retrieved": true,
+      "sha256": "ac9009ffeb526bfc268363c31133f43bf19573d14cc13dd6f2bea401af9f3f05"
+    },
+    {
+      "title": "Changelogs",
+      "url": "https://docs.gta.clothing/changelogs.md",
+      "retrieved": true,
+      "sha256": "b0bce4d97b77b0588348e28b3297e1e7d59c59340f7ab8f7a1fe6247591a0224"
+    },
+    {
+      "title": "Quickstart",
+      "url": "https://docs.gta.clothing/getting-started/quickstart.md",
+      "retrieved": true,
+      "sha256": "b0935455e6fde2730d6041c2b5115e5603163f8a41239d7538ab670006faf5c6"
+    },
+    {
+      "title": "License Activation",
+      "url": "https://docs.gta.clothing/getting-started/license-activation.md",
+      "retrieved": true,
+      "sha256": "63fa017171e83569a51588220e83eb2a004b216fc40ee28701a938958511dbc9"
+    },
+    {
+      "title": "Team Licenses",
+      "url": "https://docs.gta.clothing/getting-started/team-licenses.md",
+      "retrieved": true,
+      "sha256": "44a3c29166dcd1a4cbbbc81289cea09b83d8e08a343afa4f1f1dc322b3c32c15"
+    },
+    {
+      "title": "First Cloth Resource",
+      "url": "https://docs.gta.clothing/getting-started/first-cloth-resource.md",
+      "retrieved": true,
+      "sha256": "96476ab2765ef533c73addf28a4defa3b45ea0491eed91193fe990267529ebeb"
+    },
+    {
+      "title": "Testing Addon Clothes",
+      "url": "https://docs.gta.clothing/getting-started/testing-addon-clothes.md",
+      "retrieved": true,
+      "sha256": "df99caa7c860cf3d734d85d40b9e0c2e7ba859eb9596a53cd0261ed64695689c"
+    },
+    {
+      "title": "First Addon Tattoo",
+      "url": "https://docs.gta.clothing/getting-started/first-addon-tattoo.md",
+      "retrieved": true,
+      "sha256": "f5bcb69f04475f4c0d824051ed55da72d77b97fe0c647cb41acaf530e9a0afa6"
+    },
+    {
+      "title": "Working Together",
+      "url": "https://docs.gta.clothing/getting-started/working-together.md",
+      "retrieved": true,
+      "sha256": "036037b326deda88a52e04301465db23f1ae51c8f87cda22261ab3c828a6aef7"
+    },
+    {
+      "title": "Frequently Asked Questions",
+      "url": "https://docs.gta.clothing/getting-started/frequently-asked-questions.md",
+      "retrieved": true,
+      "sha256": "d82eee0509a0fd07f6adafed39a09e4e203f170159852fb07be157768fa50a9c"
+    },
+    {
+      "title": "Essential Knowledge",
+      "url": "https://docs.gta.clothing/basics/essential-knowledge.md",
+      "retrieved": true,
+      "sha256": "a4203baf6baa7f241c6fe7a6f501f248f7d7704e7795754061c1cf98af9d7c34"
+    },
+    {
+      "title": "User Interface",
+      "url": "https://docs.gta.clothing/basics/essential-knowledge/user-interface.md",
+      "retrieved": true,
+      "sha256": "2144561a35111778007be92db00a66b36bdb19ef910a236953a6cb98faad529f"
+    },
+    {
+      "title": "Build Options",
+      "url": "https://docs.gta.clothing/basics/essential-knowledge/build-options.md",
+      "retrieved": true,
+      "sha256": "ef00f02a3d25f107867446b37620925511372f66b71a50913b62d522d640f503"
+    },
+    {
+      "title": "3D Previewing Clothes",
+      "url": "https://docs.gta.clothing/basics/essential-knowledge/3d-preview-clothes.md",
+      "retrieved": true,
+      "sha256": "2adda07158fd423270fc299e245547368c20a1cc59e9e2792a890940fafd81f5"
+    },
+    {
+      "title": "Items Position Number",
+      "url": "https://docs.gta.clothing/basics/essential-knowledge/items-position-number.md",
+      "retrieved": true,
+      "sha256": "87be6ce0779624bcc3df3c6edce5a6e32629c57b7bf79453f151b7e7619eec54"
+    },
+    {
+      "title": "Cloth Analysis Report",
+      "url": "https://docs.gta.clothing/basics/essential-knowledge/cloth-analysis-report.md",
+      "retrieved": true,
+      "sha256": "c929de45b4102f0f0ca858bc845461a20e1cfa2dfc0c51f7e085c4a16abb054b"
+    },
+    {
+      "title": "Optimizing Clothes",
+      "url": "https://docs.gta.clothing/basics/essential-knowledge/optimizing-clothes.md",
+      "retrieved": true,
+      "sha256": "2928336b1bdf77937fee700187639df45ec5fd17ddfefaa05f1ce92dcc7e08c4"
+    },
+    {
+      "title": "Texture Optimizer",
+      "url": "https://docs.gta.clothing/basics/essential-knowledge/texture-optimizer.md",
+      "retrieved": true,
+      "sha256": "e63d456f18a2f317cdbb882e24a7bad1af742ef9dad96271f25730a848566fa5"
+    },
+    {
+      "title": "Model Optimizer",
+      "url": "https://docs.gta.clothing/basics/essential-knowledge/model-optimizer.md",
+      "retrieved": true,
+      "sha256": "10f88f114a626d84f5d9b7edfe8434636502be3ac0838f7d038995b406585553"
+    },
+    {
+      "title": "Cutting Hairs",
+      "url": "https://docs.gta.clothing/basics/essential-knowledge/cutting-hairs.md",
+      "retrieved": true,
+      "sha256": "e39bfbbb1a57fa3844a6d337c98f5f0f89e8f977934e111de454a18525560f57"
+    },
+    {
+      "title": "High Heels",
+      "url": "https://docs.gta.clothing/basics/essential-knowledge/high-heels.md",
+      "retrieved": true,
+      "sha256": "5c5517cdfc539dd4608f64ecad8365045ad1ff4118fa8af4fca033ab71af924e"
+    },
+    {
+      "title": "Audio Presets",
+      "url": "https://docs.gta.clothing/basics/essential-knowledge/audio-presets.md",
+      "retrieved": true,
+      "sha256": "ce9ab0724d69d4b7034abcc629fab5c1e80c18160f884a782278e910431ab3e8"
+    },
+    {
+      "title": "Good to know",
+      "url": "https://docs.gta.clothing/basics/good-to-know.md",
+      "retrieved": true,
+      "sha256": "d6714787dd4d1ccc9057dc320e88ed2f68da324be3589d32425fe1c8e6cd6895"
+    },
+    {
+      "title": "App & Project Settings",
+      "url": "https://docs.gta.clothing/basics/good-to-know/app-and-project-settings.md",
+      "retrieved": true,
+      "sha256": "7ceeb0197668de0e39f9a1e107ee9baf320007ceb9c5bd6148ad7039113f68c8"
+    },
+    {
+      "title": "First Person & Tint Effects",
+      "url": "https://docs.gta.clothing/basics/good-to-know/first-person-and-tint-effects.md",
+      "retrieved": true,
+      "sha256": "dc4038fbbcf9cf80822eab689a792c13cca092bc474413472822a422f04138cd"
+    },
+    {
+      "title": "Integrated Search",
+      "url": "https://docs.gta.clothing/basics/good-to-know/integrated-search.md",
+      "retrieved": true,
+      "sha256": "001f53261d0707c06bbbde7a55bed85f825bdb6402e7d9f5556a98acf9fcb554"
+    },
+    {
+      "title": "Drawable Filters & Tags",
+      "url": "https://docs.gta.clothing/basics/good-to-know/drawable-filters-and-tags.md",
+      "retrieved": true,
+      "sha256": "aa9baa354efc54477e060acf628a36f22a26a95bd05f59a19a00d21b5164b168"
+    },
+    {
+      "title": "Material Editor",
+      "url": "https://docs.gta.clothing/basics/good-to-know/material-editor.md",
+      "retrieved": true,
+      "sha256": "1c3ba1b0f6ea1f3556fc515f19cc3c8ed18e914662370655dc0cd164429a1028"
+    },
+    {
+      "title": "Embedded Textures Editor",
+      "url": "https://docs.gta.clothing/basics/good-to-know/embedded-textures-editor.md",
+      "retrieved": true,
+      "sha256": "e5217afa420a651f00ff6126a9d02d195b3d96e786f3a29014b6ed829a55453e"
+    },
+    {
+      "title": "Normal & Specular Maps",
+      "url": "https://docs.gta.clothing/basics/good-to-know/normal-and-specular-maps.md",
+      "retrieved": true,
+      "sha256": "b23e206637316c12ab02cce1aeddc466aac7a0fa9a77dc4a82da8521c181747f"
+    },
+    {
+      "title": "Bulk Metadata Editing",
+      "url": "https://docs.gta.clothing/basics/good-to-know/bulk-metadata-editing.md",
+      "retrieved": true,
+      "sha256": "67e8ad67a59d57d09db14ccf358ffff5818b55d4e452e945f0bdb86a56bf6cea"
+    },
+    {
+      "title": "Custom Ped Preview Support",
+      "url": "https://docs.gta.clothing/basics/good-to-know/custom-ped-preview.md",
+      "retrieved": true,
+      "sha256": "390a8adf6516f667006162b421dbaf362e721cd77af41fa41507e7038bbebcc9"
+    },
+    {
+      "title": "Thumbnails & Visual Exports",
+      "url": "https://docs.gta.clothing/basics/good-to-know/thumbnails-and-exports.md",
+      "retrieved": true,
+      "sha256": "0c7c3a52dd18afa01c030df37fac39d881f246eb75935c88c22f33da889c7b17"
+    },
+    {
+      "title": "Updates & Channels",
+      "url": "https://docs.gta.clothing/basics/good-to-know/updates-and-channels.md",
+      "retrieved": true,
+      "sha256": "7d492e5504c616dfb09ea777925466ae0f0efd6c9b2cfee9f2cec5732d65234a"
+    },
+    {
+      "title": "Auto Cloth Data Resolving",
+      "url": "https://docs.gta.clothing/basics/good-to-know/auto-cloth-data-resolving.md",
+      "retrieved": true,
+      "sha256": "f2501b9f7152171968c80fb3c80bd9a9ddd824c279800108eb765ab74df17c1b"
+    },
+    {
+      "title": "Placeholders/Dummy Ids",
+      "url": "https://docs.gta.clothing/basics/good-to-know/placeholders-dummy-ids.md",
+      "retrieved": true,
+      "sha256": "0a490e7b4adecec928f2e18323c062378cad081933f0fa62591727c7a4126d5c"
+    },
+    {
+      "title": "Addon Tattoos",
+      "url": "https://docs.gta.clothing/basics/good-to-know/addon-tattoos.md",
+      "retrieved": true,
+      "sha256": "5f68da70571306fd19e4a4eb82b7b5ff56ee0d0a001ea5339f47a181420f94f2"
+    },
+    {
+      "title": "Useful to know",
+      "url": "https://docs.gta.clothing/basics/useful-to-know.md",
+      "retrieved": true,
+      "sha256": "73454f12061cfb40e962bc334209922399bc4071ab8893da74dc9202dbb56a5f"
+    },
+    {
+      "title": "Home & Quick Look",
+      "url": "https://docs.gta.clothing/basics/useful-to-know/home-and-quick-look.md",
+      "retrieved": true,
+      "sha256": "547785390f45c33dba2cdf95214d812d32167b40e202414304b3bcb3146c696b"
+    },
+    {
+      "title": "Shortcuts",
+      "url": "https://docs.gta.clothing/basics/useful-to-know/shortcuts.md",
+      "retrieved": true,
+      "sha256": "972470592062dcdbd05833c12cbf94a14537695eb4c54ee43b6f9dd9b87bed3c"
+    },
+    {
+      "title": "Import & Export Formats",
+      "url": "https://docs.gta.clothing/basics/useful-to-know/import-and-export-formats.md",
+      "retrieved": true,
+      "sha256": "bbdc016b0491f271045a433cb767ae2bb8f5ba867ab458b4ffc5fdfb3a7c43c9"
+    },
+    {
+      "title": "Creator Info",
+      "url": "https://docs.gta.clothing/basics/useful-to-know/creator-info.md",
+      "retrieved": true,
+      "sha256": "34c2734476a38e56021320939bc8327279344c2663793a193a1f14df97987be6"
+    },
+    {
+      "title": "Dynamic Config Builders",
+      "url": "https://docs.gta.clothing/basics/useful-to-know/dynamic-config-builders.md",
+      "retrieved": true,
+      "sha256": "280a36fb20072541e494edd86421a2e02add3bf5d7d81b86db9b5f3032478f69"
+    },
+    {
+      "title": "Durty Cloth Projects",
+      "url": "https://docs.gta.clothing/basics/useful-to-know/durty-cloth-projects.md",
+      "retrieved": true,
+      "sha256": "66f3e33a9142a879cedb09e3fcd268b0a42f44cd80fab144398222660440de6b"
+    },
+    {
+      "title": "Project History",
+      "url": "https://docs.gta.clothing/basics/useful-to-know/project-history.md",
+      "retrieved": true,
+      "sha256": "bd31b0b6d2d8222594ace553007061e320c5cf9a068067c0c0988233bbc79dce"
+    },
+    {
+      "title": "Logs",
+      "url": "https://docs.gta.clothing/basics/useful-to-know/logs.md",
+      "retrieved": true,
+      "sha256": "1add6e8916be0492ebd06fa7c7c82127ec01b9c3eae7bdc69f3e482e0034e0af"
+    },
+    {
+      "title": "Themes",
+      "url": "https://docs.gta.clothing/basics/useful-to-know/themes.md",
+      "retrieved": true,
+      "sha256": "1beeaec6c82299c02b5f7e171f6bc53f419be1511aee143a6c04e7472ba38acd"
+    },
+    {
+      "title": "Game Limits and Crashes",
+      "url": "https://docs.gta.clothing/game-mechanics/game-limits-and-crashes.md",
+      "retrieved": true,
+      "sha256": "02ea147961a50e1f1b7296c69f239ce70f2d4ffb1630cc632a553f84beba8146"
+    },
+    {
+      "title": "Cloth Audio Presets",
+      "url": "https://docs.gta.clothing/game-mechanics/cloth-audio-presets.md",
+      "retrieved": true,
+      "sha256": "5d0728433ff6b7d8ef81f683e2a1ef7ab47f8b9d4832f4d9ae8bcbed924eba53"
+    },
+    {
+      "title": "Prop Mask Models",
+      "url": "https://docs.gta.clothing/game-mechanics/prop-mask-models.md",
+      "retrieved": true,
+      "sha256": "f2d7c240e24d3518023f857b901a2d85013c606bbd573830040c2753271e6ee3"
+    },
+    {
+      "title": "Mesh Physics (YLD)",
+      "url": "https://docs.gta.clothing/game-mechanics/mesh-physics-yld.md",
+      "retrieved": true,
+      "sha256": "48cd296569fd95ed535c7e0efc60e4aab51ef6936bd3b93aab48f733b67248e5"
+    },
+    {
+      "title": "Model Alternations",
+      "url": "https://docs.gta.clothing/game-mechanics/model-alternations.md",
+      "retrieved": true,
+      "sha256": "3d73da64d193b2eeb6c18dfc2a7644a9a0ce283a6daf2862abf221e56d22e08f"
+    },
+    {
+      "title": "Ped Expression Flags",
+      "url": "https://docs.gta.clothing/game-mechanics/ped-expression-flags.md",
+      "retrieved": true,
+      "sha256": "dc0c2ba3852eb8ac902402a52becc9620debd2bd92b211449ece9e1154fccb62"
+    },
+    {
+      "title": "Drawable Types & Textures",
+      "url": "https://docs.gta.clothing/game-mechanics/drawable-types-and-textures.md",
+      "retrieved": true,
+      "sha256": "5aa8f7f19c755cc12ffb71c9ef92b95b06aaf898e645865267a8f8f798008a5f"
+    },
+    {
+      "title": "Files Naming",
+      "url": "https://docs.gta.clothing/game-mechanics/files-naming.md",
+      "retrieved": true,
+      "sha256": "ede18c2f9084fbb7b71d30c81996de0c4792b6cd0745d058191f81b351fa2da2"
+    },
+    {
+      "title": "Behaviour Flags",
+      "url": "https://docs.gta.clothing/game-mechanics/behaviour-flags.md",
+      "retrieved": true,
+      "sha256": "91ab93319ab2c322fe394f5d61167470726f7399b35a1ea6acb9011a14b606a3"
+    },
+    {
+      "title": "Shop Meta File",
+      "url": "https://docs.gta.clothing/game-mechanics/shop-meta-file.md",
+      "retrieved": true,
+      "sha256": "dfdae0d6a186831d4da554b0a438a69fc8bf9869fed183d5781c1a5c664a01ac"
+    },
+    {
+      "title": "Skin Tone Data",
+      "url": "https://docs.gta.clothing/game-mechanics/skin-tone-data.md",
+      "retrieved": true,
+      "sha256": "b89388be48b733c5a4f971d0c7d31385d09eef899953a74447e8b2bf4bc58e91"
+    },
+    {
+      "title": "Basics",
+      "url": "https://docs.gta.clothing/cloth-modding/basics.md",
+      "retrieved": true,
+      "sha256": "ac519a6b42887e20859d64b67ad997b03e1b5b9024e083d7c568f2e5d14b92b7"
+    },
+    {
+      "title": "Blender and Sollumz Setup",
+      "url": "https://docs.gta.clothing/cloth-modding/blender-and-sollumz-setup.md",
+      "retrieved": true,
+      "sha256": "98130b03431eac5d1c37afefc32053a1732229801e7b3deea540d961c69727f4"
+    },
+    {
+      "title": "Backface Culling",
+      "url": "https://docs.gta.clothing/cloth-modding/backface-culling.md",
+      "retrieved": true,
+      "sha256": "52892e0f200662e08fe389b8d13f0ef6ec0955e26f06cc700e16ec6f950fe950"
+    },
+    {
+      "title": "Vertex Colors",
+      "url": "https://docs.gta.clothing/cloth-modding/vertex-colors.md",
+      "retrieved": true,
+      "sha256": "a60352bdafd5e4d2f1f0e1d06b8374956ab8e49353e8cfc60a1cc83166479fe6"
+    },
+    {
+      "title": "Materials and Textures",
+      "url": "https://docs.gta.clothing/cloth-modding/materials-and-textures.md",
+      "retrieved": true,
+      "sha256": "be4236ac98c2c5b4c4685f414b6524977ec72fbacf9288e899879f59cc68521c"
+    },
+    {
+      "title": "Textures and Power of Two",
+      "url": "https://docs.gta.clothing/cloth-modding/textures-power-of-two.md",
+      "retrieved": true,
+      "sha256": "6dee706cdf97ab8a0bb11d8bc9740f6a09c9e035807a15592aceaa3076de452a"
+    },
+    {
+      "title": "Rigging and Weight Painting",
+      "url": "https://docs.gta.clothing/cloth-modding/rigging-and-weight-painting.md",
+      "retrieved": true,
+      "sha256": "d56cc2441a606d1828ce44791fa65ebd5478a791a681565563996708540e1985"
+    },
+    {
+      "title": "Creating Cloth Physics (YLD)",
+      "url": "https://docs.gta.clothing/cloth-modding/cloth-physics-yld.md",
+      "retrieved": true,
+      "sha256": "bd4fb257c5e784c2662d0d8310e0b51cdfa1576806126e779ca250d52db44aa0"
+    },
+    {
+      "title": "Levels of Detail",
+      "url": "https://docs.gta.clothing/cloth-modding/levels-of-detail.md",
+      "retrieved": true,
+      "sha256": "c8565e9b38b1d38ee066d277582fab3ad7b7cd44ba5c074736f2909a32639693"
+    },
+    {
+      "title": "Exporting and Validation",
+      "url": "https://docs.gta.clothing/cloth-modding/exporting-and-validation.md",
+      "retrieved": true,
+      "sha256": "0c5dd5d516cf66a70652bb5b07df6659ba7bf08688a945d65b0762d7ef8736ef"
+    },
+    {
+      "title": "Complete Walkthrough",
+      "url": "https://docs.gta.clothing/cloth-modding/complete-walktrough.md",
+      "retrieved": true,
+      "sha256": "dfa8c2f1090f08e78b8e57218b12d85a57ee288d3dcde7bd80be9f879d68c5a2"
+    },
+    {
+      "title": "Chapter 1: Files, Embedded Textures",
+      "url": "https://docs.gta.clothing/cloth-modding/complete-walktrough/chapter-1-files-embedded-textures.md",
+      "retrieved": true,
+      "sha256": "c9dd91d5da794b70a98e22729f2afe28d00170a4bffa21836eac2e0f7194595c"
+    },
+    {
+      "title": "Chapter 2: Into Blender",
+      "url": "https://docs.gta.clothing/cloth-modding/complete-walktrough/chapter-2-into-blender.md",
+      "retrieved": true,
+      "sha256": "7e158091e25a0f2cdd8781ce6235268ce7e142b42c454086597e31b625dab4e4"
+    },
+    {
+      "title": "Chapter 3: Prepare and Edit the Model",
+      "url": "https://docs.gta.clothing/cloth-modding/complete-walktrough/chapter-3-prepare-and-edit-the-model.md",
+      "retrieved": true,
+      "sha256": "b52ee49c491606acc482c0335042f62a5ada6f39d5b9ef50be99685539f17cbc"
+    },
+    {
+      "title": "Chapter 4: Export, Add to DCT and Test",
+      "url": "https://docs.gta.clothing/cloth-modding/complete-walktrough/chapter-4-export-add-to-dct-and-test.md",
+      "retrieved": true,
+      "sha256": "bad627a7dbf6f34cfbdc93bfee37c166098d0cd40715e00fe88aa8e55dcf31ee"
+    }
+  ]
+}

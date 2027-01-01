@@ -1,0 +1,57 @@
+import {matchesClothingCategory} from './catalog.js';
+export function setupStock(c){
+ const {catalog:virtual,$,getProject,getRoom,getBusy,api,task,newItem,modelInfo,remember,changed,rebuild,renderList,select,toast}=c;
+ const labels={head:'Head',berd:'Mask',hair:'Hair',uppr:'Torso / arms',lowr:'Pants',hand:'Bag',feet:'Shoes',teef:'Neck accessory',accs:'Undershirt',task:'Vest',decl:'Decal',jbib:'Top',p_head:'Hat',p_eyes:'Glasses',p_ears:'Earrings',p_lwrist:'Watch',p_rwrist:'Bracelet'};
+ const order=Object.fromEntries(['jbib','uppr','lowr','feet','hair','head','berd','hand','teef','accs','task','decl','p_head','p_eyes','p_ears','p_lwrist','p_rwrist'].map((key,index)=>[key,index]));
+ const toggle=document.createElement('button');toggle.id='gta-library-toggle';toggle.textContent='GTA clothing';toggle.setAttribute('aria-pressed','false');toggle.title='Show base-game and installed official DLC clothing alongside your imported pieces';document.querySelector('.library-heading').insertBefore(toggle,$('add-button'));
+ const filters=document.createElement('div');filters.id='gta-library-filters';filters.hidden=true;filters.innerHTML='<select id="stock-scope" aria-label="GTA clothing source"><option value="all">GTA: base game + DLC</option><option value="base">GTA: base game only</option><option value="dlc">GTA: DLC only</option></select><select id="stock-collection" aria-label="GTA clothing collection"><option value="">All GTA collections</option></select>';$('item-list').before(filters);
+ let catalog=[],matches=[],shown=60,enabled=false,loaded=false,loading=null,thumbs={},timer,running=false,requested=false,filterKey='';
+ const failed=new Set();const list=$('item-list');
+ const active=e=>getProject().stockOutfits?.[e.gender]?.[e.component]?.stockEntry===e.id;
+ const collectionLabel=e=>e.baseGame?'Base game':e.collection.replace(/^mp_[mf]_freemode_01_?/,'').replaceAll('_',' ');
+ const filtered=({ignoreCategory=false}={})=>{const term=$('search').value.trim().toLowerCase(),gender=$('gender-filter').value,slot=$('slot-filter').value,scope=$('stock-scope').value,collection=$('stock-collection').value;const source=$('library-source')?.value||'all',favourites=$('library-favourites')?.getAttribute('aria-pressed')==='true';return catalog.filter(e=>source!=='imported'&&(source!=='base'||e.baseGame)&&(source!=='dlc'||!e.baseGame)&&(source!=='worn'||active(e))&&(ignoreCategory||!favourites||getProject().stockFavourites?.includes(e.id))&&(gender==='all'||e.gender===gender)&&(scope==='all'||(scope==='base'?e.baseGame:!e.baseGame))&&(!collection||(collection==='__base'?e.baseGame:e.collection===collection))&&(ignoreCategory||matchesClothingCategory(e,slot))&&`${labels[e.component]} ${e.drawable} ${e.name} ${e.gender} ${collectionLabel(e)} gta`.toLowerCase().includes(term));};
+ function imageURL(record){return '/assets/'+record.id+'/'+encodeURIComponent(record.name);}
+ function card(e){
+  const row=document.createElement('div');row.className='item item-stock'+(active(e)?' selected':' off');row.dataset.stock=e.id;row.tabIndex=0;row.setAttribute('role','button');row.setAttribute('aria-label','Try on GTA '+labels[e.component]+' '+e.drawable+' '+e.gender);
+  const swatch=document.createElement('div');swatch.className='item-swatch';const badge=document.createElement('span');badge.className='source-badge';badge.textContent=e.baseGame?'GTA base':'GTA DLC';
+  if(thumbs[e.id]){const image=new Image();image.loading='lazy';image.src=imageURL(thumbs[e.id]);image.alt=labels[e.component]+' '+e.drawable;swatch.append(image);}else{const icon=document.createElement('span');icon.className='stock-placeholder';icon.textContent=e.component.startsWith('p_')?'◇':'♧';swatch.append(icon);}swatch.append(badge);
+  const copy=document.createElement('div');copy.className='item-copy';const title=document.createElement('b');title.textContent=labels[e.component]+' '+String(e.drawable).padStart(3,'0');const small=document.createElement('small');small.textContent=e.gender+' · '+collectionLabel(e);small.title=small.textContent;copy.append(title,small);
+  const edit=document.createElement('button');edit.className='card-edit';edit.textContent='Edit copy';edit.dataset.stockEdit='';edit.title='Make an editable copy for your pack. Browsing or trying on GTA clothing does not add it to an export.';
+  const eye=document.createElement('button');eye.className='visibility';eye.dataset.stockEye='';eye.textContent=active(e)?'◉':'○';eye.setAttribute('aria-label',(active(e)?'Hide':'Try on')+' GTA '+labels[e.component]+' '+e.drawable);
+  const star=document.createElement('button');star.className='favourite';star.textContent=getProject().stockFavourites?.includes(e.id)?'★':'☆';star.setAttribute('aria-label','Favourite GTA '+labels[e.component]+' '+e.drawable);star.setAttribute('aria-pressed',String(!!getProject().stockFavourites?.includes(e.id)));star.onclick=event=>{event.stopPropagation();const p=getProject(),set=new Set(p.stockFavourites||[]);set.has(e.id)?set.delete(e.id):set.add(e.id);p.stockFavourites=[...set];changed();renderList();};row.append(swatch,copy,edit,eye,star);
+  const outfit=getProject().stockOutfits?.[e.gender]?.[e.component];
+  if(active(e)&&outfit){const variations=c.nativeVariations(outfit);if(variations.length>1){const colours=document.createElement('select');colours.className='stock-card-colours';colours.setAttribute('aria-label','GTA texture variation');variations.forEach((a,index)=>colours.add(new Option('Colour '+(index+1),a.id)));colours.value=outfit.nativeTextureSource||variations[0].id;colours.onchange=()=>task(async()=>{outfit.nativeTextureSource=colours.value;await getRoom().addItem(outfit,getProject().assets);getRoom().groundCharacter();changed();});row.append(colours);}}
+  row.onclick=event=>{if(event.target.closest('select'))return;event.stopPropagation();if(event.target.closest('[data-stock-edit]'))task(()=>load(e,true));else if(event.target.closest('[data-stock-eye]')&&active(e))task(async()=>{delete getProject().stockOutfits[e.gender][e.component];await rebuild();changed();});else task(()=>load(e,false));};
+  row.onkeydown=event=>{if(event.key==='Enter'&&event.target===row){event.preventDefault();task(()=>load(e,false));}};
+  return row;
+ }
+ function counts(){list.dataset.gtaEnabled=String(enabled);list.dataset.gtaTotal=String(enabled?catalog.length:0);list.dataset.gtaMatches=String(enabled?matches.length:0);list.dataset.gtaShown=String(enabled?Math.min(shown,matches.length):0);document.dispatchEvent(new CustomEvent('clothroom-stock-counts',{detail:{categoryItems:enabled&&loaded?filtered({ignoreCategory:true}):[],favorites:getProject().stockFavourites||[]}}));}
+ function append(){matches=enabled&&loaded?filtered():[];virtual.setStock(matches,card);shown=matches.length;counts();schedule();}
+ async function ensure(){if(loaded)return;if(loading)return loading;loading=(async()=>{const [entries,cached]=await Promise.all([api('stock-catalog'),api('stock-thumbnail-cache?version=28')]);catalog=entries.sort((a,b)=>(order[a.component]-order[b.component])||(Number(!a.baseGame)-Number(!b.baseGame))||a.collection.localeCompare(b.collection)||a.drawable-b.drawable||a.gender.localeCompare(b.gender));thumbs=cached;loaded=true;const collections=[...new Set(catalog.filter(e=>!e.baseGame).map(e=>e.collection))].sort();$('stock-collection').replaceChildren(new Option('All GTA collections',''),new Option('Base game','__base'),...collections.map(name=>new Option(name.replaceAll('_',' '),name)));})();try{await loading;}finally{loading=null;}}
+ async function show(value){enabled=value;toggle.setAttribute('aria-pressed',String(value));filters.hidden=!value;localStorage.setItem('clothroom-show-gta',String(value));shown=60;if(value)await ensure();renderList();}
+ toggle.onclick=()=>task(()=>show(!enabled));
+ for(const id of ['stock-scope','stock-collection'])$(id).onchange=()=>{shown=60;renderList();};
+ 
+ document.addEventListener('clothroom-library',append);
+ document.addEventListener('clothroom-ready',()=>{if(localStorage.getItem('clothroom-show-gta')==='true')task(()=>show(true));});
+ async function load(entry,copy){
+  const project=getProject();if(copy){const existing=project.items.find(i=>i.stockEntry===entry.id);if(existing){if(project.gender!==entry.gender){project.gender=entry.gender;project.ped=null;await rebuild();}select(existing.id,true);return;}}
+  const result=await api('stock-extract',{id:entry.id});result.assets.forEach(remember);const item=newItem();item.model=item.nativeSource=result.model.id;modelInfo(item,result.model);item.gender=entry.gender;item.component=entry.component;item.slot={jbib:'tops',uppr:'tops',lowr:'legs',feet:'feet'}[entry.component]||'accessories';item.nativeTextureSource=result.textures[0]?.id||null;item.bound=true;item.forceNew=true;item.stockEntry=entry.id;item.previewLod=entry.lod;item.nativeHeelOffset=result.renderExpressions?.heelOffset||0;item.visible=true;
+  if(result.placeholder)toast('This original GTA slot is a near-empty placeholder. Try another drawable.');project.gender=entry.gender;project.ped=null;
+  if(copy){project.items.push(item);await rebuild();select(item.id,true);changed();return;}
+  item.id='stock_'+entry.gender+'_'+entry.component;(project.stockOutfits||={})[entry.gender]||={};project.stockOutfits[entry.gender][entry.component]=item;for(const piece of project.items)if(piece.component===entry.component&&piece.gender===entry.gender)piece.visible=false;
+  await rebuild();c.tab('item',false);changed();
+ }
+ function schedule(){requested=true;clearTimeout(timer);timer=setTimeout(thumbnails,90);}
+ async function thumbnails(){
+  if(running||!enabled)return;if(getBusy()){schedule();return;}running=true;requested=false;
+  try{const identity=getProject().id,bounds=list.getBoundingClientRect(),visible=[...list.querySelectorAll('[data-stock]')].filter(row=>{const rect=row.getBoundingClientRect();return rect.bottom>=bounds.top&&rect.top<=bounds.bottom;}).map(row=>row.dataset.stock);
+   let next=0;const worker=async()=>{while(next<visible.length){const id=visible[next++];if(!enabled||getBusy()||getProject().id!==identity){schedule();return;}if(thumbs[id]||failed.has(id)||!list.querySelector(`[data-stock="${id}"]`))continue;
+    try{const result=await api('stock-thumbnail-source',{id,prepare:true}),entry=result.entry,item=newItem();item.model=item.nativeSource=result.model.id;modelInfo(item,result.model);item.gender=entry.gender;item.component=entry.component;item.nativeTextureSource=result.textures[0]?.id||null;const png=await getRoom().thumbnail(item,result.assets,result.preview);const record=await api('assets',{name:'gta-'+id+'.thumbnail.png',data:png.split(',')[1]});thumbs[id]=record;await api('stock-thumbnail-save',{id,thumbnail:record,version:28});const swatch=list.querySelector(`[data-stock="${id}"] .item-swatch`);if(swatch){swatch.querySelector('.stock-placeholder')?.remove();const image=new Image();image.src=imageURL(record);image.alt=labels[entry.component]+' '+entry.drawable;swatch.prepend(image);}}
+    catch(error){failed.add(id);const swatch=list.querySelector(`[data-stock="${id}"] .item-swatch`);if(swatch)swatch.title='Preview unavailable; try on to inspect this original slot.';}
+   }};await Promise.all(Array.from({length:3},worker));
+  }finally{running=false;if(requested)schedule();}
+ }
+ list.addEventListener('scroll',schedule,{passive:true});document.addEventListener('clothroom-window',schedule);
+ $('refresh-thumbnails')?.addEventListener('click',()=>{failed.clear();schedule();});
+}

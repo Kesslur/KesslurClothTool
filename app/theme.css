@@ -1,0 +1,19 @@
+/* Midnight Workshop. UI colours are separate from garment colours and scene lighting. */
+:root {
+  color-scheme: dark;
+  --bg: #0d1624;
+  --surface: #142033;
+  --tile: #1b2c43;
+  --selected: #1d3550;
+  --text: #edf4ff;
+  --muted: #aabbd0;
+  --accent: #68bdf5;
+  --on-accent: #092136;
+  --line: #2a3d56;
+  --overlay: #0d1624ed;
+  --shadow-color: #03091280;
+  --notice-bg: #30291b;
+  --notice-line: #796039;
+  --notice-text: #f0cc8c;
+  --danger: #ffa9a3;
+}

@@ -1,0 +1,5 @@
+Microsoft Edge WebView2 Runtime (Fixed Version), x64 157.0.4341.60.
+Copyright Microsoft Corporation. All rights reserved.
+The runtime is redistributed unmodified with KesslurClothTool. See Microsoft-WebView2-Fixed-Runtime.html and the accompanying runtime third-party notices.
+Official license source: https://developer.microsoft.com/microsoft-edge/api/eula/webview2?locale=en-us&fixed=true
+Distribution: https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution

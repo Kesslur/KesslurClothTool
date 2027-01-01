@@ -1,0 +1,1 @@
+7-Zip console decoders 26.06, Copyright Igor Pavlov. The unmodified 7zr.exe handles 7z archives. The unmodified 7z.exe and 7z.dll handle RAR archives. The full decoder's license terms are in _internal/tools/archive/7zip-full-LICENSE.txt. Complete corresponding source is in _internal/tools/archive/7z2606-src.tar.xz. Official release https://github.com/ip7z/7zip/releases/tag/26.06.

@@ -1,0 +1,13 @@
+KesslurClothTool for Windows x64
+
+Required: Microsoft Edge WebView2 Evergreen Runtime (x64).
+Download: https://developer.microsoft.com/microsoft-edge/webview2/
+Choose Evergreen Standalone Installer (x64) to install without an internet connection.
+Install it once, then open KesslurClothTool.exe.
+Microsoft Edge browser alone is not the WebView2 Runtime.
+
+Windows 10/11 x64 and a GPU supporting WebGL 2 are required.
+A local GTA V Legacy installation supplies the original characters and wardrobe.
+Python, Node.js and .NET do not need to be installed separately.
+After prerequisites are installed, the app works locally and offline.
+Extract the complete ZIP and keep _internal beside KesslurClothTool.exe.

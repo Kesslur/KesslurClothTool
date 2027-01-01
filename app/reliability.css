@@ -1,0 +1,223 @@
+#health-banner{padding:8px 18px;display:flex;align-items:center;gap:12px;background:#342e1f;color:#f0ddb3;font-size:12px;border-bottom:1px solid #6b5a34}#health-banner span{flex:1}#health-banner button{padding:5px 10px;min-height:28px}#app-health{width:min(620px,94vw)}#app-health section{border-top:1px solid var(--line);padding:14px 0}#health-findings{color:var(--muted);line-height:1.6}#export-finished{width:min(720px,94vw)}#finished-location{overflow-wrap:anywhere}#finished-instructions{white-space:pre-wrap;max-height:36vh;overflow:auto;padding:14px;background:var(--bg);border-radius:8px;font:12px/1.6 inherit}#finished-notes{white-space:pre-line}#loading-overlay.background-work{inset:auto 12px 12px auto;max-width:min(400px,80%);padding:12px 16px;border-radius:9px;pointer-events:none;box-shadow:0 4px 16px #0005}.guided-ui #health-banner[hidden]{display:none}
+
+.preview-busy.preview-background>canvas{pointer-events:auto;cursor:grab}
+
+#app-health>.dialog-close,#export-finished>.dialog-close{position:sticky;top:0;float:right;right:0}
+dialog:not(.export-wizard)>.dialog-close{position:sticky;top:0;float:right;right:0;z-index:12;background:var(--surface)}
+
+#viewport canvas:focus{outline:none}
+
+/* Align the workflow to the preview pane, including when the panes are resized. */
+.polished header.app-header .project-name{flex-direction:row;gap:clamp(12px,1.4vw,26px);max-width:100%}
+
+.header-start .version{margin-left:0}
+
+.library #save-state{display:block;width:max-content;margin:0 0 8px;padding:4px 7px;border-radius:4px;background:var(--tile);font-size:11px;line-height:1.15;white-space:nowrap}
+.project-name #workflow-guide{flex:none;min-height:0;padding:0;border:0;background:transparent;justify-content:center;gap:0}
+.project-name #workflow-guide ol{gap:16px;font-size:11px}
+.project-name #workflow-guide li{gap:5px}
+.project-name #workflow-guide li span{width:20px;height:20px;font-size:10px}
+.project-name #workflow-tip{display:none}
+@media(max-width:1600px){.polished header.app-header .header-actions .local{display:none}}
+@media(max-width:650px){.project-name #workflow-guide ol{gap:10px;font-size:10px}}
+
+@media(min-width:768px){
+ .polished header.app-header{height:60px;min-height:60px;padding:6px 16px;grid-template-columns:max-content minmax(0,1fr) max-content;grid-template-rows:1fr;gap:12px;align-items:center}
+ .polished header.app-header .header-start{grid-column:1;grid-row:1;gap:10px}
+ .polished header.app-header .project-name{grid-column:2;grid-row:1}
+ .polished header.app-header .header-actions{grid-column:3;grid-row:1;gap:7px}
+ .project-name #workflow-guide ol{gap:12px}
+}
+@media(min-width:768px) and (max-width:1500px){
+ .header-start .version{display:none}
+ .polished header.app-header .brand{font-size:19px;white-space:nowrap}
+ .header-start .brand-icon{width:30px;height:30px}
+ .polished header.app-header #global-undo,.polished header.app-header #global-redo{min-width:0;padding:8px 10px;font-size:11px}
+ .polished header.app-header .header-actions button{padding:8px 10px;font-size:11px;min-width:0}
+}
+@media(min-width:768px) and (max-width:1150px){.polished header.app-header .header-start{gap:7px}.project-name #workflow-guide ol{gap:9px}}
+
+/* Windows scaling can put a normal desktop window below 1,000 CSS pixels. */
+@media(min-width:768px) and (max-width:999px){
+ .polished header.app-header{padding:5px 10px;gap:8px}
+ .polished header.app-header .header-start{gap:6px}
+ .polished header.app-header .brand{font-size:0;gap:0}
+ .header-start .brand-icon{width:28px;height:28px;font-size:18px}
+ .header-start .version{display:none}
+ .polished header.app-header #global-undo,.polished header.app-header #global-redo{min-width:0;font-size:9px;padding:7px}
+ .polished header.app-header .header-actions{gap:5px}
+ .polished header.app-header .header-actions button{font-size:9px;padding:7px 6px;min-width:0}
+ .header-actions #save-state{font-size:9px}
+ .project-name #workflow-guide ol{font-size:9px;gap:6px}
+ .project-name #workflow-guide li{gap:4px}
+ .project-name #workflow-guide li span{width:16px;height:16px;font-size:9px}
+}
+@media(min-width:768px) and (max-width:850px){
+ .polished header.app-header .project-name{gap:7px}
+ .project-name #workflow-guide ol{gap:4px}
+ .project-name #workflow-guide li{gap:3px}
+}
+
+/* A single balanced toolbar row at both full and windowed pane sizes. */
+.polished .studio-bar{grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);grid-template-rows:1fr;align-items:center}
+.studio-bar>.motion-tabs{grid-column:2;grid-row:1;flex-wrap:nowrap}
+.studio-bar>.playback-controls{grid-column:1;grid-row:1;flex-wrap:nowrap}
+.studio-bar>.view-actions{grid-column:3;grid-row:1;flex-wrap:nowrap}
+#speed-presets{display:flex;align-items:center;gap:3px}
+#speed-presets button{padding:5px;font-size:10px;white-space:nowrap}
+#speed-presets button[aria-pressed=true]{background:var(--selected);border-color:var(--accent);color:var(--accent)}
+@container (max-width:640px){
+ .polished .studio-bar{min-height:72px;padding:6px 8px;gap:5px}
+ .studio-bar>.motion-tabs{grid-column:2;grid-row:1;gap:3px}
+ .studio-bar>.playback-controls{grid-column:1;grid-row:1;gap:5px}
+ .studio-bar>.view-actions{grid-column:3;grid-row:1;gap:3px}
+ .studio-bar .motion-tabs button[data-motion]{min-width:34px;padding:2px!important}
+ .studio-bar .motion-tabs button img{width:28px;height:33px}
+ .studio-bar .motion-tabs button span{font-size:9px}
+ #speed-presets button{padding:4px;font-size:9px}
+ .studio-bar .view-actions button,.studio-bar .view-actions summary,.studio-bar .focus-toggle{padding:6px;font-size:9px;white-space:nowrap}
+}
+@container (max-width:410px){
+ .studio-bar .motion-tabs button[data-motion]{min-width:29px}
+ .studio-bar .motion-tabs button img{width:24px;height:29px}
+ .studio-bar .motion-tabs button span{font-size:8px}
+ .studio-bar>.motion-tabs{gap:1px}
+ .studio-bar .view-actions button,.studio-bar .view-actions summary,.studio-bar .focus-toggle{padding:4px;font-size:9px}
+}
+
+body.guided-ui.catalog-layout .workspace{min-width:0;width:100%;max-width:100%}
+#viewport .viewport-label,#viewport .scene-counter{max-width:calc(50% - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@container (max-width:360px){
+ .polished .studio-bar{padding:4px;gap:2px;min-height:52px}
+ .studio-bar .motion-tabs button[data-motion]{min-width:22px;padding:1px!important}
+ .studio-bar .motion-tabs button img{width:20px;height:24px}
+ .studio-bar .motion-tabs button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .studio-bar>.view-actions{gap:2px}
+ .studio-bar .view-actions summary{font-size:9px;padding:4px}
+ .studio-bar .focus-toggle{font-size:0;padding:4px;gap:0}
+ #viewport .viewport-label,#viewport .scene-counter{font-size:9px;padding:5px}
+}
+
+@media(min-width:1000px){body.polished.catalog-layout.static-inspector .workspace{grid-template-columns:clamp(240px,var(--kct-library,calc(100% / 3)),calc(100% - clamp(280px,var(--kct-inspector,calc(100% / 3)),38%) - 280px)) minmax(280px,1fr) clamp(280px,var(--kct-inspector,calc(100% / 3)),38%)}}
+
+.interface-zoom{position:fixed;top:78px;right:16px;z-index:10000;pointer-events:none;padding:9px 13px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);box-shadow:0 4px 18px #0004;font-size:12px;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .16s}
+.interface-zoom.visible{opacity:1}
+@media(prefers-reduced-motion:reduce){.interface-zoom{transition:none}}
+
+/* Let the selected item and primary action carry the visual emphasis. */
+.inspector .editor-header>#editor-title,.inspector .inspector-title>.eyebrow{display:none}
+.static-inspector .editor-header{padding-bottom:6px;margin-bottom:10px}
+.guided-ui .item-primary-actions .visibility{border:1px solid var(--line);background:transparent;border-color:var(--line);color:var(--text)}
+.guided-ui .item:not(.off) .item-primary-actions .visibility{background:var(--selected);border-color:var(--line);color:var(--accent)}
+.guided-ui .item .remove-piece{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.guided-ui .item .remove-piece:hover{background:var(--surface);border-color:var(--line);color:var(--text)}
+.guided-ui .item .item-primary-actions .visibility:hover:not(:disabled){background:var(--surface);border-color:var(--line)}
+#item-controls button:not(.primary):not(.selected):not(.danger):not([aria-pressed=true]){background:transparent}
+#item-controls button:not(.primary):hover{background:var(--selected)}
+
+.polished .studio-bar #camera-tools>summary,
+.polished .studio-bar #camera-auto-focus {
+ display:grid;place-items:center;width:58px;height:34px;padding:0;
+ font-size:11px;border:1px solid var(--line);border-radius:7px;background:var(--surface);
+}
+.polished .studio-bar #camera-auto-focus[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.keyboard-preview-hint{display:none;position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:2;padding:6px 9px;border-radius:6px;background:var(--surface);font-size:10px;pointer-events:none;white-space:nowrap}
+#viewport:is(.keyboard-navigation,:has(> canvas:focus-visible:not(.pointer-focused))) .keyboard-preview-hint{display:block}
+#viewport:is(.keyboard-navigation,:has(> canvas:focus-visible:not(.pointer-focused))) .view-hints{visibility:hidden}
+@container(max-width:640px){
+ .polished .studio-bar #camera-tools>summary,.polished .studio-bar #camera-auto-focus{width:39px;height:29px;font-size:9px}
+}
+@container(max-width:360px){
+ .polished .studio-bar #camera-tools>summary,.polished .studio-bar #camera-auto-focus{width:30px;height:26px;font-size:8px}
+}
+
+#texture-preview img[draggable=true]{cursor:grab}
+
+.desktop-window.polished header.app-header{grid-template-columns:max-content minmax(0,1fr) max-content auto;padding-right:8px}
+.window-controls{grid-column:4;grid-row:1;display:flex;gap:2px}
+.window-controls button{width:32px;height:34px;padding:0;border-color:transparent;background:transparent;font-size:17px;line-height:1}
+.window-controls button:hover{background:var(--selected);border-color:var(--line)}
+.window-controls [data-window-action=close]:hover{background:#ae3543;border-color:#ae3543;color:white}
+.native-caption-drag .app-header{app-region:drag}
+.native-caption-drag .app-header :is(button,input,select,label,a,summary,[role=button]){app-region:no-drag}
+@media(max-width:1250px){.desktop-window.polished header.app-header .header-start .brand{font-size:0;gap:0}}
+@media(max-width:1080px){.desktop-window .window-controls button{width:26px}}
+
+/* Keep the library title and both counts together in half-width windows. */
+@media (max-width: 850px) {
+ .catalog-layout .library-heading h2 {
+  gap: 6px;
+  white-space: nowrap;
+ }
+ .catalog-layout .library-heading :is(#item-count, #thumbnail-count, #variation-preview-count) {
+  padding-inline: 6px;
+ }
+}
+
+/* Fit the full desktop workspace into a snapped window. */
+@media (max-width: 999px) {
+ .desktop-window.catalog-layout.static-inspector .workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 29fr) minmax(0, 43fr) minmax(0, 28fr);
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+ }
+ .desktop-window.catalog-layout.static-inspector .workspace > :is(.library, .studio, .inspector) {
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  max-height: none;
+ }
+ .desktop-window.catalog-layout.static-inspector .inspector {
+  grid-column: 3;
+  grid-row: 1;
+  padding-inline: 9px;
+  border-top: 0;
+ }
+ .desktop-window.catalog-layout.static-inspector .library {
+  padding-inline: 9px;
+ }
+ .desktop-window.catalog-layout .library-heading h2 {
+  font-size: 15px;
+  flex-wrap: wrap;
+  white-space: normal;
+ }
+ .desktop-window.catalog-layout .view-hints {
+  white-space: normal;
+ }
+ .desktop-window.catalog-layout.static-inspector .panel-resize {
+  display: none;
+ }
+}
+
+/* Keep the workflow on the same row as the window controls. */
+.polished header.app-header .project-name{
+ position:absolute;
+ grid-area:auto;
+ width:max-content;
+ left:var(--workflow-center,50%);
+ top:50%;
+ transform:translate(-50%,-50%) scale(var(--workflow-scale,1));
+}
+@media (max-width:767px){
+ .polished header.app-header{
+  height:60px;min-height:60px;padding:5px 8px;gap:5px;
+  grid-template-columns:max-content minmax(0,1fr) max-content;
+  grid-template-rows:1fr;
+ }
+ .polished header.app-header .header-start{grid-area:1/1;gap:4px;justify-self:start}
+ .polished header.app-header .header-actions{grid-area:1/3;gap:4px;justify-self:end}
+ .polished header.app-header .brand{font-size:0;gap:0}
+ .polished header.app-header :is(#global-undo,#global-redo,.header-actions button){min-width:0;font-size:9px;padding:5px}
+ .polished header.app-header #save-state{font-size:9px}
+}
+
+.import-issues { margin-block: 14px; }
+.import-issues details { margin-block: 6px; }
+.import-issues summary { cursor: pointer; padding-block: 5px; }
+.import-issues ul { list-style: none; margin: 4px 0 8px; padding: 0; }
+.import-issues li { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 6px 0; border-top: 1px solid var(--line); }
+.import-issues li span { min-width: 0; overflow-wrap: anywhere; }
+.import-issues li small { display: block; color: var(--muted); }
+.import-issues li button { flex-shrink: 0; }
+.import-issue-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
